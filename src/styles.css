@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3efe6;
+  --color-paper-2: #faf7f1;
+  --color-ink: #1c1915;
+  --color-muted: #5e564c;
+  --color-line: #e0d8cc;
+  --color-line-strong: #c9bfb0;
+  --color-up: #157a45;
+  --color-up-soft: #e5f4eb;
+  --color-down: #b4232c;
+  --color-down-soft: #fdeceb;
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-panel: 0.35rem;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+.panel {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-radius: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+}
+
+.btn:hover {
+  background: var(--color-paper);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper-2);
+  border-color: var(--color-ink);
+}
+
+.btn-up {
+  background: var(--color-up);
+  color: var(--color-paper-2);
+  border-color: var(--color-up);
+}
+
+.btn-down {
+  background: var(--color-down);
+  color: var(--color-paper-2);
+  border-color: var(--color-down);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.desk {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "wallet"
+    "edge"
+    "exit"
+    "torus"
+    "ladder"
+    "payoff"
+    "map"
+    "book"
+    "metrics"
+    "agents"
+    "tape"
+    "link";
+}
+
+@media (min-width: 1100px) {
+  .desk {
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1.2fr) minmax(0, 1fr) minmax(230px, 290px);
+    grid-template-areas:
+      "wallet edge edge map"
+      "payoff exit exit map"
+      "torus torus ladder ladder"
+      "book metrics agents agents"
+      "tape tape tape tape"
+      "link link link link";
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}

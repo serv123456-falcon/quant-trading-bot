@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff") format("woff"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-500-normal.woff") format("woff"); font-weight: 500; font-style: normal; }
+  @font-face { font-family: "Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff") format("woff"); font-weight: 600; font-style: normal; }
+  @font-face { font-family: "Plex Arabic"; src: url("../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff") format("woff"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Plex Arabic"; src: url("../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff") format("woff"); font-weight: 500; font-style: normal; }
+  @font-face { font-family: "Plex Arabic"; src: url("../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff") format("woff"); font-weight: 600; font-style: normal; }
+  @font-face { font-family: "Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff") format("woff"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff") format("woff"); font-weight: 500; font-style: normal; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #9a9286; }
+  body { display: flex; flex-direction: column; gap: 24px; padding: 16px; }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: #f3efe6;
+    color: #1c1915;
+    font-family: "Plex Sans", "Plex Arabic", sans-serif;
+  }
+  .og { width: 1200px; height: 630px; }
+  .banner { width: 1200px; height: 264px; }
+
+  svg.field { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .rule {
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid #1c1915;
+    z-index: 3;
+  }
+  .og .rule { inset: 22px; }
+  .og .rule-inner { inset: 28px; border-color: #1c1915; opacity: 0.35; }
+  .banner .rule { inset: 14px 16px 46px 16px; }
+  .banner .rule-inner { inset: 18px 20px 50px 20px; border-color: #1c1915; opacity: 0.35; }
+
+  .mast, .foot {
+    position: absolute;
+    left: 44px;
+    right: 44px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: "Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #5e564c;
+    line-height: 1;
+  }
+  .mast { top: 40px; }
+  .foot { bottom: 40px; }
+  .mast b, .foot b { color: #1c1915; font-weight: 500; }
+  .up { color: #157a45; }
+  .down { color: #b4232c; }
+  .ar {
+    font-family: "Plex Arabic", "Plex Sans", sans-serif;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+
+  .plate {
+    position: absolute;
+    z-index: 4;
+    background: #f3efe6;
+    text-align: center;
+  }
+  .og .plate {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 760px;
+    padding: 18px 28px 16px;
+    border-top: 1px solid #1c1915;
+    border-bottom: 1px solid #1c1915;
+  }
+  .word {
+    font-family: "Plex Sans", sans-serif;
+    font-weight: 500;
+    font-size: 108px;
+    line-height: 0.82;
+    letter-spacing: 0.52em;
+    color: #1c1915;
+    margin-right: -0.52em;
+    display: inline-block;
+  }
+  .sub {
+    margin-top: 12px;
+    font-family: "Plex Arabic", sans-serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1;
+    color: #1c1915;
+  }
+  .hair {
+    width: 72px;
+    height: 1px;
+    background: #1c1915;
+    margin: 14px auto 12px;
+  }
+  .pnl {
+    font-family: "Plex Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 42px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #157a45;
+    font-variant-numeric: tabular-nums;
+  }
+  .pnl-cap {
+    margin-top: 8px;
+    font-family: "Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #5e564c;
+  }
+  .pnl-cap .ar { font-size: 13px; letter-spacing: 0; }
+
+  .mark {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: #1c1915;
+    vertical-align: -3px;
+    margin-right: 8px;
+    position: relative;
+  }
+  .mark svg { display: block; width: 18px; height: 18px; }
+
+  /* banner lockup: left half, above the midline, clear of the bottom fifth */
+  .banner .lock {
+    position: absolute;
+    z-index: 4;
+    left: 40px;
+    top: 26px;
+    width: 520px;
+    text-align: left;
+  }
+  .banner .brandrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .banner .mark { width: 44px; height: 44px; margin: 0; flex: none; }
+  .banner .mark svg { width: 44px; height: 44px; }
+  .banner .word {
+    font-size: 58px;
+    letter-spacing: 0.2em;
+    margin-right: -0.2em;
+    line-height: 0.8;
+  }
+  .banner .sub {
+    margin-top: 6px;
+    font-size: 18px;
+    text-align: left;
+  }
+  .banner .pnl {
+    margin-top: 10px;
+    font-size: 28px;
+  }
+  .banner .pnl-cap { margin-top: 5px; letter-spacing: 0.08em; }
+  .banner .side-note {
+    position: absolute;
+    z-index: 4;
+    left: 40px;
+    top: 176px;
+    font-family: "Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #5e564c;
+  }
+</style>
+</head>
+<body>
+  <article id="og" class="card og">
+    <svg class="field" id="ogField" viewBox="0 0 1200 630"></svg>
+    <div class="rule"></div>
+    <div class="rule rule-inner"></div>
+    <div class="mast">
+      <span><i class="mark" data-q></i><b>QUANT DESK</b></span>
+      <span class="ar" dir="rtl" lang="ar">شجرة ثنائية · احتمال ذي الحدين</span>
+      <span>BINARY TREE · n=12</span>
+    </div>
+    <div class="plate" id="ogPlate">
+      <div class="word" id="ogWord">QUANT</div>
+      <div class="sub ar" dir="rtl" lang="ar">نظام التداول الكمي</div>
+      <div class="hair"></div>
+      <div class="pnl" id="ogPnl">+2,418.60</div>
+      <div class="pnl-cap"><span class="ar" dir="rtl" lang="ar">أرباح الجلسة</span> · SESSION P&L · PAPER</div>
+    </div>
+    <div class="foot">
+      <span><b>BTCUSDT</b> 67,420.50 <b class="up">+1.84%</b></span>
+      <span>4,096 <span class="ar" dir="rtl" lang="ar">مساراً</span> · 6 <span class="ar" dir="rtl" lang="ar">وكلاء</span> · p↑ 0.62</span>
+      <span><span class="ar" dir="rtl" lang="ar">حكم واحد</span> · ONE VERDICT · <b class="down">ETH −0.31%</b></span>
+    </div>
+  </article>
+
+  <article id="banner" class="card banner">
+    <svg class="field" id="bannerField" viewBox="0 0 1200 264"></svg>
+    <div class="rule"></div>
+    <div class="rule rule-inner"></div>
+    <div class="lock" id="bannerLock">
+      <div class="brandrow">
+        <i class="mark" data-q></i>
+        <div>
+          <div class="word" id="bannerWord">QUANT</div>
+          <div class="sub ar" dir="rtl" lang="ar">نظام التداول الكمي</div>
+        </div>
+      </div>
+      <div class="pnl">+2,418.60</div>
+      <div class="pnl-cap"><span class="ar" dir="rtl" lang="ar">أرباح الجلسة</span> · P&L · <span class="ar" dir="rtl" lang="ar">محاكاة</span> · PAPER</div>
+    </div>
+  </article>
+
+<script>
+const Q = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" fill="#1c1915"/>
+  <g fill="none" stroke="#f3efe6" stroke-width="3.15" stroke-linecap="square">
+    <circle cx="15" cy="14.6" r="7.15"/>
+    <path d="M18.7 18.55 L23.35 24.15"/>
+  </g>
+</svg>`;
+document.querySelectorAll("[data-q]").forEach((el) => { el.innerHTML = Q; });
+
+function strand(cx, cy, R, tube, s, strands, theta0, steps) {
+  const wind = 2 + (s % 5);
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const t = theta0 + (i / steps) * Math.PI * 2;
+    const phi = s * 0.37 + t * wind;
+    const rr = tube * (0.72 + 0.28 * Math.sin(s + t));
+    const x = cx + (R + rr * Math.cos(phi)) * Math.cos(t);
+    const y = cy + (R + rr * Math.cos(phi)) * Math.sin(t) * 0.58 + rr * Math.sin(phi) * 0.22;
+    d += (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+  }
+  return d;
+}
+
+function draw(svg, opts) {
+  const { w, h, cx, cy, R, tube, strands, p, theta0 } = opts;
+  const ns = "http://www.w3.org/2000/svg";
+  const g = document.createElementNS(ns, "g");
+  // ledger rules, quiet, under the paths
+  for (let y = 18; y < h; y += 22) {
+    const ln = document.createElementNS(ns, "line");
+    ln.setAttribute("x1", "0"); ln.setAttribute("x2", String(w));
+    ln.setAttribute("y1", String(y)); ln.setAttribute("y2", String(y));
+    ln.setAttribute("stroke", "#1c1915");
+    ln.setAttribute("stroke-opacity", "0.045");
+    ln.setAttribute("stroke-width", "1");
+    g.appendChild(ln);
+  }
+  for (let s = 0; s < strands; s++) {
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", strand(cx, cy, R, tube, s, strands, theta0, 110));
+    path.setAttribute("fill", "none");
+    const bull = s / strands < p;
+    path.setAttribute("stroke", bull ? "#157a45" : "#b4232c");
+    const heavy = s % 8 === 0;
+    path.setAttribute("stroke-opacity", bull ? (heavy ? "0.9" : "0.45") : (heavy ? "0.62" : "0.30"));
+    path.setAttribute("stroke-width", heavy ? "1.7" : "0.9");
+    g.appendChild(path);
+  }
+  const ring = document.createElementNS(ns, "ellipse");
+  ring.setAttribute("cx", String(cx));
+  ring.setAttribute("cy", String(cy));
+  ring.setAttribute("rx", String(R * 1.02));
+  ring.setAttribute("ry", String(R * 0.60));
+  ring.setAttribute("fill", "none");
+  ring.setAttribute("stroke", "#1c1915");
+  ring.setAttribute("stroke-opacity", "0.75");
+  ring.setAttribute("stroke-width", "1.25");
+  g.appendChild(ring);
+  // inner measured ring
+  const inner = document.createElementNS(ns, "ellipse");
+  inner.setAttribute("cx", String(cx));
+  inner.setAttribute("cy", String(cy));
+  inner.setAttribute("rx", String(R * 0.48));
+  inner.setAttribute("ry", String(R * 0.30));
+  inner.setAttribute("fill", "none");
+  inner.setAttribute("stroke", "#1c1915");
+  inner.setAttribute("stroke-opacity", "0.28");
+  inner.setAttribute("stroke-width", "1");
+  g.appendChild(inner);
+  svg.appendChild(g);
+}
+
+draw(document.getElementById("ogField"), {
+  w: 1200, h: 630, cx: 600, cy: 322, R: 292, tube: 118, strands: 56, p: 0.62, theta0: 0.55,
+});
+draw(document.getElementById("bannerField"), {
+  w: 1200, h: 264, cx: 930, cy: 104, R: 156, tube: 58, strands: 48, p: 0.62, theta0: 0.2,
+});
+
+function box(el) {
+  const r = el.getBoundingClientRect();
+  const host = el.closest(".card").getBoundingClientRect();
+  return {
+    x: Math.round(r.left - host.left),
+    y: Math.round(r.top - host.top),
+    r: Math.round(r.right - host.left),
+    b: Math.round(r.bottom - host.top),
+    w: Math.round(r.width),
+    h: Math.round(r.height),
+  };
+}
+
+document.fonts.ready.then(() => {
+  const metrics = {
+    ogWord: box(document.getElementById("ogWord")),
+    ogPlate: box(document.getElementById("ogPlate")),
+    ogPnl: box(document.getElementById("ogPnl")),
+    bannerWord: box(document.getElementById("bannerWord")),
+    bannerLock: box(document.getElementById("bannerLock")),
+  };
+  document.body.dataset.metrics = JSON.stringify(metrics);
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>
